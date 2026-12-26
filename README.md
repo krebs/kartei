@@ -42,7 +42,7 @@ Generate a keypair and install the private half on your host:
 ```console
 $ nix shell --refresh 'github:Mic92/tincr'
 $ # pre-AVX2 x86_64: nix shell --refresh 'github:Mic92/tincr#tincd-compat'
-$ sptps_keypair ed25519_key.priv ed25519_key.pub
+$ tinc -c . generate-ed25519-keys
 $ sudo install -Dm600 ed25519_key.priv /var/src/secrets/tinc.retiolum.ed25519_key.priv
 $ rm ed25519_key.priv
 ```
@@ -55,7 +55,7 @@ $ cp -r template alice
 $ mv alice/hosts/DUMMYHOST alice/hosts/toaster
 $ cd alice/hosts/toaster/retiolum
 $ echo toaster.alice.r > aliases
-$ grep -v '^-' /path/to/ed25519_key.pub > ed25519.key
+$ sed -n 's/^Ed25519PublicKey = //p' /path/to/ed25519_key.pub > ed25519.key
 $ rm rsa.key            # tincr is SPTPS-only, no RSA needed
 $ rm ip4                # optional, see below
 $ nix eval --raw --impure --expr \

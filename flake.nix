@@ -15,9 +15,7 @@
     tincr = {
       url = "github:Mic92/tincr";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.crane.follows = "crane";
-      inputs.fenix.follows = "fenix";
     };
   };
 
@@ -61,7 +59,7 @@
           default = pkgs.mkShellNoCC {
             packages = [
               pkgs.gum
-              tincr.packages.${system}.tincd # sptps_keypair
+              tincr.packages.${system}.tincd # tinc generate-ed25519-keys
             ];
           };
         });
@@ -75,7 +73,7 @@
             runtimeInputs = [
               pkgs.gum
               pkgs.git
-              tincr.packages.${system}.tincd # sptps_keypair
+              tincr.packages.${system}.tincd # tinc generate-ed25519-keys
             ];
             text = builtins.readFile ./scripts/add-host;
           };
