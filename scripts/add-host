@@ -77,20 +77,20 @@ if [ -z "$pubkey" ] && [ -z "$pubkey_file" ] && [ -z "$generate" ]; then
   if ask "--pubkey, --pubkey-file or --generate-key" confirm "Generate a new Ed25519 keypair with tincr?"; then
     generate=1
   else
-    pubkey=$(gum input --header "Ed25519 public key (grep -v '^-' ed25519_key.pub)")
+    pubkey=$(gum input --header "Ed25519 public key (from ed25519_key.pub)")
   fi
 fi
 if [ -n "$generate" ]; then
   # not cleaned up: the user still has to install the private key
   tmp=$(mktemp -d)
-  sptps_keypair "$tmp/ed25519_key.priv" "$tmp/ed25519_key.pub"
+  tinc -c "$tmp" generate-ed25519-keys
   pubkey_file=$tmp/ed25519_key.pub
   privnote="Install the private key on $host:
 
   sudo install -Dm600 $tmp/ed25519_key.priv /var/src/secrets/tinc.retiolum.ed25519_key.priv
   rm -r $tmp"
 fi
-[ -z "$pubkey_file" ] || pubkey=$(grep -v '^-' "$pubkey_file")
+[ -z "$pubkey_file" ] || pubkey=$(sed -n '/^[-#]/d; s/^Ed25519PublicKey *= *//; p' "$pubkey_file")
 [ -n "$pubkey" ] || die "empty public key"
 
 # --- addresses -------------------------------------------------------
