@@ -63,6 +63,7 @@
           add-host = pkgs.writeShellApplication {
             name = "add-host";
             runtimeInputs = [
+              pkgs.findutils
               pkgs.gum
               pkgs.git
               tincr.packages.${system}.tincd # tinc generate-ed25519-keys
